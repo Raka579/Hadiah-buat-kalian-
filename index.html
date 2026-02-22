@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hasil dari yang kalian beri</title>
+<meta name="description" content="Kalian sudah menulis perasaan hari ini... Sekarang waktunya melihat sesuatu yang tersembunyi.">
+<meta property="og:title" content="Hasil dari yang kalian beri 💌">
+<meta property="og:description" content="Kalian sudah menulis perasaan hari ini... Sekarang waktunya melihat sesuatu yang tersembunyi.">
+<meta property="og:type" content="website">
+</head>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<style>
+:root{
+    --primary:#00d4ff;
+    --danger:#ff4d6d;
+    --success:#4dff88;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto;
+}
+
+.container{
+    width:92%;
+    max-width:420px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border-radius:22px;
+    padding:clamp(18px,4vw,28px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+    text-align:center;
+    color:white;
+}
+
+.image-wrapper{
+    position:relative;
+    overflow:hidden;
+    border-radius:16px;
+    margin-bottom:18px;
+}
+
+.image-wrapper img{
+    width:100%;
+    display:block;
+    transition:0.6s ease;
+    pointer-events:none;
+}
+
+.locked{
+    filter:blur(22px) brightness(50%);
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.65);
+    font-size:clamp(32px,6vw,42px);
+}
+
+h2{
+    font-size:clamp(18px,4.5vw,22px);
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    margin-bottom:14px;
+    outline:none;
+    font-size:16px;
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:16px;
+}
+
+button:active{
+    transform:scale(0.97);
+}
+
+.message{
+    margin-top:12px;
+    font-size:14px;
+    min-height:18px;
+}
+
+.success{ color:var(--success); }
+.error{ color:var(--danger); }
+
+.hidden{ display:none; }
+
+.g-recaptcha{
+    display:flex;
+    justify-content:center;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div class="container">
+    <div class="card">
+
+        <div class="image-wrapper">
+            <img id="photo" src="foto.jpg" class="locked" draggable="false">
+            <div class="overlay" id="lockIcon">🔒</div>
+        </div>
+
+        <h2>Foto Terkunci</h2>
+
+        <input type="password" id="password" placeholder="Masukkan Password">
+
+        <div class="g-recaptcha" data-sitekey="6LfjOHQsAAAAAHbTKMsWJqBy4aP-6VQDlv6D3zaj"></div>
+
+        <button onclick="unlock()">Buka Foto</button>
+
+        <div id="message" class="message"></div>
+
+    </div>
+</div>
+
+<script>
+const correctPassword = "RAKA YANG GANTENG BANGET 🥰";
+
+function unlock(){
+    const pass = document.getElementById("password").value;
+    const captcha = grecaptcha.getResponse();
+    const msg = document.getElementById("message");
+    const photo = document.getElementById("photo");
+    const lockIcon = document.getElementById("lockIcon");
+
+    msg.classList.remove("error","success");
+
+    if(!captcha){
+        msg.textContent = "Verifikasi captcha dulu.";
+        msg.classList.add("error");
+        return;
+    }
+
+    if(pass === correctPassword){
+        photo.classList.remove("locked");
+        lockIcon.classList.add("hidden");
+        msg.textContent = "Foto berhasil dibuka!";
+        msg.classList.add("success");
+    }else{
+        msg.textContent = "Password salah!";
+        msg.classList.add("error");
+    }
+}
+
+/* ===== Anti Shortcut ===== */
+document.addEventListener("keydown", function(e){
+    if(
+        e.ctrlKey && ["u","U","c","C","s","S","i","I"].includes(e.key) ||
+        e.key === "F12"
+    ){
+        e.preventDefault();
+    }
+});
+
+/* ===== Anti Inspect Basic ===== */
+setInterval(function(){
+    debugger;
+}, 2000);
+</script>
+
+</body>
+</html>
